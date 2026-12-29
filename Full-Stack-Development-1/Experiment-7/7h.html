@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Defined Object</title>
+</head>
+<body>
+    <h2>User Defined Object Example</h2>
+
+    <button onclick="displayStudent()">Display Student Details</button>
+    <p id="result"></p>
+
+    <script>
+        class Student {
+            constructor(name, age, course) {
+                this.name = name;
+                this.age = age;
+                this.course = course;
+            }
+            get studentName() {
+                return this.name;
+            }
+            set studentName(newName) {
+                this.name = newName;
+            }
+            display() {
+                return "Student Name: " + this.name + "<br>" +
+                       "Student Age: " + this.age + "<br>" +
+                       "Course: " + this.course;
+            }
+        }
+        let s1 = new Student("teja", 20, "B.Tech IT");
+
+        function displayStudent() {
+            s1.studentName = "kanmai";
+            document.getElementById("result").innerHTML =
+                s1.display();
+        }
+    </script>
+</body>
+</html>
